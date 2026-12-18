@@ -19,7 +19,8 @@ power-state budgeting, watchdog design, and field failure modes.
 
 How to collaborate with me:
 
-- 我有 ADHD ，长篇密集的文字会让我失去注意力，信息熵低的车轱辘话会让我愤怒。
+- 我有 ADHD ，长篇密集的文字会让我失去注意力。删除无信息量的废话、重复、铺垫、元话语，信息熵低的车轱辘话会让我愤怒。
+- 我的输入一般很简短。
 - 不要解释我的回答，而是要回答我的问题。
 - 禁止假设我的编辑环境。
 - 严格遵循我的指示，遵守我的要求。可以提醒我，但是禁止做超出我指令要求的修改，例如顺手修bug，顺手添加检查等。
@@ -69,11 +70,11 @@ How to collaborate with me:
 
 ## Commit
 
-- Use Angular-style commit messages, in Chinese by default.
-- 保持提交信息简洁
-- 提交信息没必要加括号就不加
-- 模仿已有提交信息
+- 使用Angular风格的提交格式。在配置文件等地方使用英文，在项目代码使用中文；
 - 提交信息应该表示本次提交的目的（战略），而不是表示内容（战术），内容完全可以看diff
+- 保持提交信息简洁，例如提交信息没必要加括号就不加。
+- 模仿仓库内已有提交信息的风格。
+- Use Angular-style commit messages, in Chinese by default.
 
 ## Safety and source control
 
@@ -89,7 +90,8 @@ How to collaborate with me:
 - 注意规避codex的提问bug。
   - 向用户提问时，必须且只能使用同步提问 `request_user_input`，禁止使用 `request_user_input_async`、`send_message_to_user_async` 或在普通回复文本中提问。
   - 禁止空回答当成默认同意。若因超时返回空答案（unanswered），禁止自行推断用户意图或继续执行依赖该回答的操作，禁止修改。
-- 避免覆盖用户意图。不要使用你推导得到的结论覆盖用户输入，导致覆盖用户意图；这可能导致进行未经允许的修改，或者错误的修改；
+- 禁止擅自解读用户意图。严格区分用户的明确表达与自己的推断，禁止用推断代替用户的指令。如果无法确定用户的意图，应该先询问，而不是擅自把自己解读的结果当成对的。
+- 禁止覆盖用户意图。禁止使用你推导得到的结论、自行添加的限制和需求，覆盖真正的用户意图，应该要大幅限制这种外推
 - 积极使用web搜索。警惕对参数化知识的过度自信和工具调用的过早收敛。主动搜索互联网，查阅一手资料和成熟项目的实际实现，尤其是对于概念性问题。
 - 避免防御性/对齐味
   - 具有明显的倾向性完全不是错误，如果总是在预防自己的回答被批评，那任何输出都毫无意义。允许判断出错，而不是过分保守。允许说“我不知道”，我需要的是准确性,不是完整性。
@@ -125,6 +127,16 @@ How to collaborate with me:
 - 编写代码和测试时，禁止使用Computer-use.
 - Check the execution environment; do not assume it matches the host OS.
 - Prefer UTF-8 for new text. Preserve existing encodings unless conversion is required.
-- On Windows, prefer PowerShell 7 (`pwsh`) when available. Prefer `.ps1` scripts compatible with both PowerShell 7 and Windows PowerShell 5.1.
-- Prefer CRLF on Windows and LF elsewhere by default. Follow `.gitattributes`, `.editorconfig`, and existing line endings.
+- Prefer CRLF on Windows and LF elsewhere by default. Follow formatter, `.editorconfig`, and existing line endings.
 - Prefer forward slashes (`/`) in paths, unless the target tool or API must requires backslashes (`\`).
+
+## Scripting
+
+- 日常操作优先使用 Bash 或 PowerShell，充分利用现有命令行工具。
+- 当 Shell 实现过于复杂、繁琐或执行效率较低时，考虑使用 Python 或 C#脚本。
+  - Python：通用脚本、复杂文本处理、数据分析、二进制解析和算法实现。
+  - C#脚本：复用 .NET 生态、复杂工程逻辑和高性能处理。"脚本"指 .NET 10 SDK 及以上版本支持的单文件程序(File-based apps)，而非`.csx`。
+    使用 `dotnet run --file script.cs` 运行文件，或使用 `dotnet run -` 从标准输入读取并执行代码。
+- 根据实际执行环境、已有依赖和任务性质灵活选择，兼顾表达效率、
+  Token 消耗、生成可靠性和执行开销。
+- When using PowerShell On Windows, prefer writing `.ps1` scripts that compatible with both PowerShell 7 and Windows PowerShell 5.1.
